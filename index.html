@@ -15,9 +15,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
   <style>
-    /* ============================================================
-       ДЛЯ САШИ · виртуальное колечко и один очень важный вопрос
-       ============================================================ */
     :root {
       --bg: #fbf4ee;
       --paper: #fffaf4;
@@ -35,7 +32,6 @@
       --font-sans: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
       --shadow-wine: 0 18px 34px -16px rgba(74, 14, 32, 0.55);
     }
-
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -84,8 +80,6 @@
       padding-right: clamp(20px, 4.5vw, 64px);
     }
     .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-
-    /* ---------- фон ---------- */
     .bg-decor { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
     .orb { position: absolute; border-radius: 50%; filter: blur(8px); }
     .orb-1 { width: 58vw; height: 58vw; left: -20vw; top: -24vw; background: radial-gradient(circle, rgba(236, 170, 178, 0.5), rgba(236, 170, 178, 0) 66%); }
@@ -111,8 +105,6 @@
       88% { opacity: var(--o, 0.35); }
       100% { transform: translate3d(var(--drift, 34px), -122vh, 0) rotate(46deg); opacity: 0; }
     }
-
-    /* ---------- шапка ---------- */
     .site-header { position: relative; z-index: 20; padding: 20px 0 8px; }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 11px; }
@@ -155,8 +147,6 @@
       0%, 100% { transform: scaleY(0.35); }
       50% { transform: scaleY(1); }
     }
-
-    /* ---------- главная сцена ---------- */
     main { position: relative; z-index: 2; }
     .hero {
       display: grid;
@@ -170,8 +160,6 @@
     .visual-col { display: flex; justify-content: center; align-items: center; min-width: 0; }
     .text-col { display: flex; flex-direction: column; align-items: flex-start; width: 100%; max-width: 640px; justify-self: start; min-width: 0; }
     .text-col > * { width: 100%; }
-
-    /* сцена с коробочкой */
     .ring-stage { position: relative; width: 100%; max-width: 580px; aspect-ratio: 1 / 1.02; display: grid; place-items: center; isolation: isolate; }
     .stage-halo {
       position: absolute; inset: 5% 1% 2%; z-index: -3; border-radius: 50%;
@@ -228,8 +216,6 @@
       0% { box-shadow: 0 0 0 0 rgba(191, 71, 97, 0.55); }
       75%, 100% { box-shadow: 0 0 0 8px rgba(191, 71, 97, 0); }
     }
-
-    /* коробочка с кольцом (SVG) */
     .ringbox {
       position: relative; z-index: 2;
       display: block; padding: 0; border: 0; background: none;
@@ -266,8 +252,6 @@
     }
     .ringbox-art { width: 82%; margin-top: -2%; cursor: default; pointer-events: none; }
     .ringbox-art:hover { transform: none; }
-
-    /* текст */
     .state { width: 100%; }
     .state.is-leaving { animation: stateOut 0.26s ease forwards; pointer-events: none; }
     .state.is-entering { animation: stateIn 0.55s cubic-bezier(0.2, 0.75, 0.25, 1) both; }
@@ -299,8 +283,6 @@
     .promise-row { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 0; font-size: 12.5px; font-weight: 600; color: var(--muted); }
     .promise-row span { white-space: nowrap; }
     .promise-row i { font-style: normal; font-weight: 800; color: var(--gold-deep); margin-right: 4px; }
-
-    /* кнопки */
     .btn {
       position: relative;
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
@@ -340,8 +322,6 @@
     .btn-cream:hover { background: #fff0d6; transform: translateY(-2px); box-shadow: 0 18px 30px -14px rgba(0, 0, 0, 0.5); }
     .btn-cream:active { transform: translateY(0) scale(0.98); }
     .btn-small { padding: 12px 21px; font-size: 13.5px; gap: 8px; }
-
-    /* поле для кнопок «Да» / «Нет» */
     .answer-arena {
       position: relative;
       display: flex; align-items: flex-start; justify-content: flex-start;
@@ -382,8 +362,6 @@
     .arena-hint { position: absolute; right: 4px; bottom: 10px; z-index: 1; pointer-events: none; font-family: var(--font-script); font-size: 20px; font-weight: 600; line-height: 1.1; color: var(--muted); opacity: 0.62; white-space: nowrap; transform: rotate(-1.5deg); }
     @keyframes poofNote { from { opacity: 0; transform: translateX(-50%) translateY(8px) scale(0.9) rotate(-2deg); } to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1) rotate(-2deg); } }
     .footnote { margin: 0; max-width: 525px; font-size: 12.5px; line-height: 1.65; color: var(--muted); opacity: 0.9; }
-
-    /* кот-свидетель */
     .cat-note { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 545px; margin-top: 28px; }
     .cat-avatar {
       position: relative; flex: 0 0 82px; width: 82px; height: 82px;
@@ -411,8 +389,6 @@
     .cat-bubble #catLine { display: block; font-family: var(--font-script); font-size: 21px; font-weight: 600; line-height: 1.25; color: var(--wine-dark); }
     .cat-bubble.pop #catLine { animation: linePop 0.32s ease; }
     @keyframes linePop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* ---------- сцена «ДА» ---------- */
     .celebration { position: relative; padding-bottom: 0; }
     .yes-hero {
       display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
@@ -443,8 +419,6 @@
     .fh-3 { bottom: 19%; right: 11%; font-size: 18px; color: var(--wine); opacity: 0.62; animation-delay: -3s; }
     .fh-4 { bottom: 25%; left: 11%; font-size: 16px; opacity: 0.75; animation-delay: -2.4s; }
     @keyframes floatHeart { 0%, 100% { transform: translateY(0) rotate(-9deg) scale(1); } 50% { transform: translateY(-14px) rotate(8deg) scale(1.08); } }
-
-    /* секции */
     .section { padding-top: clamp(34px, 6vh, 62px); padding-bottom: clamp(34px, 6vh, 62px); }
     .section-head { margin-bottom: clamp(24px, 3.5vw, 40px); text-align: center; }
     .section-head .eyebrow { justify-content: center; margin-bottom: 12px; }
@@ -453,8 +427,6 @@
     .section-head.split { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px 40px; text-align: left; }
     .section-head.split .eyebrow { justify-content: flex-start; }
     .section-head.split > p { max-width: 390px; margin: 0 0 4px; font-size: 14.5px; font-weight: 500; line-height: 1.65; color: var(--muted); }
-
-    /* сертификат */
     .certificate {
       position: relative; max-width: 890px; margin: 0 auto; padding: 9px;
       border-radius: 10px;
@@ -501,8 +473,6 @@
     .cert-seal svg { display: block; width: 100%; height: 100%; }
     .cert-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; margin-top: 26px; }
     .micro { font-family: var(--font-script); font-size: 21px; font-weight: 600; color: var(--muted); transform: rotate(-1.5deg); }
-
-    /* купоны */
     .coupons-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
     .coupon {
       position: relative; overflow: hidden;
@@ -549,8 +519,6 @@
     @keyframes stampIn { from { opacity: 0; transform: rotate(9deg) scale(1.8); } to { opacity: 0.86; transform: rotate(9deg) scale(1); } }
     .coupons-complete { display: none; max-width: 760px; margin: 22px auto 0; padding: 13px 22px; text-align: center; border-radius: 999px; border: 1px dashed rgba(108, 24, 48, 0.3); background: rgba(249, 232, 220, 0.85); font-family: var(--font-script); font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--wine); }
     .coupons-complete.is-visible { display: block; animation: stateIn 0.45s ease both; }
-
-    /* комплимент-автомат */
     .compliment-section { padding-bottom: clamp(44px, 7vh, 76px); }
     .compliment-banner {
       position: relative; overflow: hidden;
@@ -576,19 +544,13 @@
     .ticket-label::before { content: "✦"; font-size: 12px; color: var(--gold); letter-spacing: 0; }
     .compliment-text { margin: 10px 0 0; font-family: var(--font-script); font-size: clamp(1.55rem, 2.3vw, 1.95rem); font-weight: 600; line-height: 1.22; color: var(--wine-dark); transition: opacity 0.18s ease, transform 0.18s ease; }
     .compliment-text.is-swapping { opacity: 0; transform: translateY(6px); }
-
-    /* подвал */
     .site-footer { padding: 26px 0 36px; border-top: 1px solid rgba(198, 150, 79, 0.28); }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px; }
     .footer-brand { font-family: var(--font-script); font-size: 25px; font-weight: 600; color: var(--wine); }
     .footer-heart { color: var(--rose); margin-right: 5px; }
     .footer-note { margin: 0; font-size: 12px; font-weight: 500; line-height: 1.6; color: var(--muted); }
-
-    /* появление секций */
     .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.75, 0.25, 1); }
     .js .reveal.in-view { opacity: 1; transform: translateY(0); }
-
-    /* конфетти и искорки за курсором */
     #confettiCanvas { position: fixed; inset: 0; z-index: 90; width: 100%; height: 100%; pointer-events: none; }
     .trail-bit { position: fixed; z-index: 75; pointer-events: none; user-select: none; line-height: 1; animation: trailUp 0.9s cubic-bezier(0.16, 0.8, 0.3, 1) forwards; will-change: transform, opacity; }
     @keyframes trailUp {
@@ -596,8 +558,6 @@
       20% { opacity: 0.9; }
       100% { opacity: 0; transform: translate(-50%, calc(-50% - 42px)) scale(1.15) rotate(22deg); }
     }
-
-    /* ---------- адаптивность ---------- */
     @media (max-width: 1120px) {
       .hero { gap: 24px; }
       .coupons-grid { gap: 16px; }
@@ -714,14 +674,11 @@
       .compliment-machine .btn { align-self: stretch; width: 100%; }
       .footer-inner { flex-direction: column; align-items: center; gap: 8px; text-align: center; }
     }
-
     @media (max-width: 360px) {
       .brand-sub { display: none; }
       .brand-name { font-size: 25px; }
       .sound-toggle { gap: 6px; padding: 8px 11px 8px 9px; }
     }
-
-    /* ---------- печать сертификата ---------- */
     @media print {
       html, body { background: #fff !important; }
       body::after, .bg-decor, .floaties, .site-header, #hero, .yes-hero, .coupons-section, .compliment-section, .site-footer, .section-head, .cert-actions, #confettiCanvas, .trail-bit, .no-poof { display: none !important; }
@@ -732,8 +689,6 @@
       .cert-frame { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       @page { size: portrait; margin: 12mm; }
     }
-
-    /* ---------- меньше движения ---------- */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
       .floaties { display: none; }
@@ -742,8 +697,6 @@
   </style>
 </head>
 <body>
-
-  <!-- общие градиенты для коробочки с кольцом -->
   <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <radialGradient id="velvetDome" cx="36%" cy="26%" r="82%">
@@ -795,8 +748,6 @@
       </filter>
     </defs>
   </svg>
-
-  <!-- фон -->
   <div class="bg-decor" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -811,8 +762,6 @@
     <span style="--x:79%;--s:21px;--d:32s;--delay:-2s;--o:.24;--drift:-32px;--c:#d98b97">❀</span>
     <span style="--x:92%;--s:14px;--d:29s;--delay:-19s;--o:.3;--drift:24px;--c:#c6964f">✦</span>
   </div>
-
-  <!-- шапка -->
   <header class="site-header">
     <div class="wrap header-inner">
       <div class="brand" aria-label="Для Саши, с любовью и волнением">
@@ -832,8 +781,6 @@
   </header>
 
   <main id="main">
-
-    <!-- ================= ГЛАВНАЯ СЦЕНА ================= -->
     <section class="hero wrap" id="hero" aria-label="Предложение руки и сердца">
 
       <div class="visual-col">
@@ -843,12 +790,10 @@
           <span class="stage-spark s1" aria-hidden="true">✦</span>
           <span class="stage-spark s2" aria-hidden="true">✧</span>
           <span class="stage-spark s3" aria-hidden="true">✦</span>
-
           <div class="stage-tag" aria-hidden="true">
             <span>№ 001</span>
             <small>для Александры</small>
           </div>
-
           <div class="stage-sticker" aria-hidden="true">
             <svg viewBox="0 0 150 150">
               <defs>
@@ -864,19 +809,14 @@
               <path d="M75 46 l4.2 10.8 10.8 4.2 -10.8 4.2 -4.2 10.8 -4.2 -10.8 -10.8 -4.2 10.8 -4.2z" fill="#c6964f"/>
             </svg>
           </div>
-
           <button class="ringbox ringbox-btn" id="ringBoxBtn" type="button" aria-label="Открыть коробочку с колечком"></button>
-
           <button class="stage-hint" id="openHint" type="button">
             <span class="hint-dot" aria-hidden="true"></span>
             <span id="hintText">Нажми на коробочку</span>
           </button>
         </div>
       </div>
-
       <div class="text-col" id="textCol">
-
-        <!-- до открытия коробочки -->
         <div class="state state-intro" id="stateIntro">
           <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> Персональное предложение · только для Саши</p>
           <h1 class="hero-title" id="heroTitle">
@@ -898,8 +838,6 @@
             <span><i>✓</i>колечко уже внутри</span>
           </p>
         </div>
-
-        <!-- после открытия коробочки -->
         <div class="state state-question" id="stateQuestion" tabindex="-1" hidden>
           <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> Александра Кочнёва, вопрос всей моей жизни</p>
           <h1 class="hero-title question-title" id="questionTitle">
@@ -907,7 +845,6 @@
             <span class="title-line title-italic">за меня?</span>
           </h1>
           <p class="lead">Обещаю вкусно кормить, смешить до слёз, обнимать без лимита и всегда выбирать тебя. А колечко уже твоё — его осталось только принять (и сказать одно короткое слово).</p>
-
           <div class="answer-arena" id="answerArena">
             <button class="btn btn-yes" id="yesBtn" type="button">
               <span>Да!</span>
@@ -917,11 +854,8 @@
             <span class="no-poof" id="noPoof" hidden>Кнопка «нет» испарилась 💨</span>
             <span class="arena-hint" id="arenaHint" aria-hidden="true">кнопка «нет» очень стеснительная</span>
           </div>
-
           <p class="footnote">* Колечко нельзя потерять, заложить или уронить в раковину. Оно виртуальное — ему вообще ничего не страшно.</p>
         </div>
-
-        <!-- кот-свидетель -->
         <div class="cat-note" id="catNote">
           <div class="cat-avatar" aria-hidden="true">
             <svg viewBox="0 0 140 130" class="cat-svg">
@@ -960,13 +894,9 @@
             <span id="catLine">Мяу. Я кот-свидетель. Коробочку можно открывать, я разрешаю.</span>
           </div>
         </div>
-
       </div>
     </section>
-
-    <!-- ================= СЦЕНА «ДА» ================= -->
     <section class="celebration" id="celebration" hidden aria-label="Она сказала да">
-
       <div class="wrap yes-hero">
         <div class="yes-copy">
           <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> Официально · бесповоротно · взаимно</p>
@@ -987,7 +917,6 @@
             <button class="btn btn-ghost" id="replayBtn" type="button">Сыграть ещё раз <span aria-hidden="true">↺</span></button>
           </div>
         </div>
-
         <div class="yes-visual">
           <div class="ring-stage">
             <div class="stage-halo" aria-hidden="true"></div>
@@ -999,12 +928,10 @@
             <span class="float-heart fh-2" aria-hidden="true">✦</span>
             <span class="float-heart fh-3" aria-hidden="true">♥</span>
             <span class="float-heart fh-4" aria-hidden="true">♡</span>
-
             <div class="stage-tag" aria-hidden="true">
               <span>ПОДАРЕНО</span>
               <small>с любовью · навсегда</small>
             </div>
-
             <div class="stage-sticker" aria-hidden="true">
               <svg viewBox="0 0 150 150">
                 <defs>
@@ -1020,31 +947,25 @@
                 <path d="M75 46 l4.2 10.8 10.8 4.2 -10.8 4.2 -4.2 10.8 -4.2 -10.8 -10.8 -4.2 10.8 -4.2z" fill="#c6964f"/>
               </svg>
             </div>
-
             <div class="ringbox ringbox-art is-open" id="yesRingArt" aria-hidden="true"></div>
           </div>
         </div>
       </div>
-
-      <!-- сертификат -->
       <section class="section cert-section wrap reveal" id="certificate" aria-labelledby="certHeading">
         <div class="section-head">
           <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span> Документ, не подлежащий сомнению</p>
           <h2 class="section-title" id="certHeading">Сертификат <em>о помолвке</em></h2>
         </div>
-
         <article class="certificate" id="certificateCard">
           <div class="cert-frame">
             <span class="cert-corner cc-tl" aria-hidden="true"></span>
             <span class="cert-corner cc-tr" aria-hidden="true"></span>
             <span class="cert-corner cc-bl" aria-hidden="true"></span>
             <span class="cert-corner cc-br" aria-hidden="true"></span>
-
             <div class="cert-top">
               <span>Сертификат № 001 · выпущен в единственном экземпляре</span>
               <span><span data-today-short></span></span>
             </div>
-
             <div class="cert-crest" aria-hidden="true">
               <svg viewBox="0 0 48 48">
                 <circle cx="24" cy="31" r="11" fill="none" stroke="#c6964f" stroke-width="2.4"/>
@@ -1052,13 +973,11 @@
                 <path d="M15 13 L33 13 M20 7 L24 13 L28 7 M24 13 L24 23 M20 13 L24 23 L28 13" fill="none" stroke="#c6964f" stroke-width="1.1" opacity="0.7"/>
               </svg>
             </div>
-
             <p class="cert-kicker">Официальное подтверждение согласия</p>
             <h3 class="cert-title">Настоящим удостоверяется,</h3>
             <p class="cert-text">что <strong>Александра Кочнёва</strong> сегодня, <span data-today-long></span> года, совершенно добровольно (и, кажется, с улыбкой) ответила</p>
             <div class="cert-yes">«ДА»</div>
             <p class="cert-text cert-text-small">на предложение руки, сердца и виртуального колечка. Колечко принято, сердце — тоже. Жених уведомлён и очень счастлив.</p>
-
             <div class="cert-meta">
               <div>
                 <span>Невеста</span>
@@ -1073,7 +992,6 @@
                 <strong>кот (не подкуплен, почти)</strong>
               </div>
             </div>
-
             <div class="cert-bottom">
               <div class="cert-signature">
                 <span class="signature-script">С любовью,</span>
@@ -1097,14 +1015,11 @@
             </div>
           </div>
         </article>
-
         <div class="cert-actions">
           <button class="btn btn-ghost btn-small" id="printBtn" type="button">Распечатать сертификат <span aria-hidden="true">🖨</span></button>
           <span class="micro">Вдруг захочется повесить на холодильник.</span>
         </div>
       </section>
-
-      <!-- купоны -->
       <section class="section coupons-section wrap reveal" id="coupons" aria-labelledby="couponsHeading">
         <div class="section-head split">
           <div>
@@ -1113,7 +1028,6 @@
           </div>
           <p>Нажми на купон, чтобы активировать. Работают бессрочно, без мелкого шрифта и без права отказаться от обнимашек.</p>
         </div>
-
         <div class="coupons-grid">
           <button class="coupon" type="button" aria-pressed="false" data-coupon="hugs">
             <span class="coupon-top"><span>Купон · 01</span><span>∞</span></span>
@@ -1125,18 +1039,16 @@
               <span class="coupon-cta">Нажми, чтобы активировать</span>
             </span>
           </button>
-
           <button class="coupon" type="button" aria-pressed="false" data-coupon="dinner">
             <span class="coupon-top"><span>Купон · 02</span><span>∞</span></span>
             <span class="coupon-icon" aria-hidden="true">🍰</span>
-            <span class="coupon-title">Ужин на твой выбор</span>
-            <span class="coupon-desc">Даже если это десерт. Даже если это два десерта. Я не осуждаю, я рядом сажусь.</span>
+            <span class="coupon-title">Я всегда говорю да</span>
+            <span class="coupon-desc">Даже если не хочу. Даже если нет. Права отказать у меня нет.</span>
             <span class="coupon-stamp" aria-hidden="true">Активирован</span>
             <span class="coupon-footer">
               <span class="coupon-cta">Нажми, чтобы активировать</span>
             </span>
           </button>
-
           <button class="coupon" type="button" aria-pressed="false" data-coupon="movie">
             <span class="coupon-top"><span>Купон · 03</span><span>∞</span></span>
             <span class="coupon-icon" aria-hidden="true">🎬</span>
@@ -1147,7 +1059,6 @@
               <span class="coupon-cta">Нажми, чтобы активировать</span>
             </span>
           </button>
-
           <button class="coupon" type="button" aria-pressed="false" data-coupon="compliment">
             <span class="coupon-top"><span>Купон · 04</span><span>∞</span></span>
             <span class="coupon-icon" aria-hidden="true">💌</span>
@@ -1159,11 +1070,8 @@
             </span>
           </button>
         </div>
-
         <p class="coupons-complete" id="couponsComplete" hidden>Ого, активировано всё! Кот-свидетель в восторге, а жених — тем более. ♥</p>
       </section>
-
-      <!-- комплимент-автомат -->
       <section class="section compliment-section wrap reveal" aria-labelledby="complimentHeading">
         <div class="compliment-banner">
           <div class="compliment-copy">
@@ -1180,7 +1088,6 @@
           </div>
         </div>
       </section>
-
       <footer class="site-footer">
         <div class="wrap footer-inner">
           <div class="footer-brand"><span class="footer-heart" aria-hidden="true">♥</span>Для Саши. Навсегда.</div>
@@ -1189,33 +1096,21 @@
       </footer>
     </section>
   </main>
-
   <canvas id="confettiCanvas" aria-hidden="true"></canvas>
-
   <script>
   (() => {
     'use strict';
-
-    /* ============================================================
-       Утилиты
-       ============================================================ */
     const $  = (sel, ctx = document) => ctx.querySelector(sel);
     const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
     const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
     const rand = (min, max) => min + Math.random() * (max - min);
     const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-    /* ============================================================
-       Коробочка с кольцом — SVG-шаблон
-       ============================================================ */
     function ringBoxSVG() {
       return `
       <svg viewBox="0 0 440 470" aria-hidden="true" focusable="false">
         <ellipse cx="220" cy="440" rx="146" ry="22" fill="#4a0e20" opacity="0.22" filter="url(#blurShadow)"/>
         <circle class="open-glow" cx="220" cy="258" r="176" fill="url(#glowGrad)"/>
-
-        <!-- открытая крышка (внутренняя сторона) -->
         <g class="lid-inside">
           <path d="M90 282 C86 152 148 84 220 84 C292 84 354 152 350 282 Z" fill="url(#velvetInside)" stroke="url(#gold)" stroke-width="4.5" stroke-linejoin="round"/>
           <path d="M109 272 C108 166 160 106 220 106 C280 106 332 166 331 272" fill="none" stroke="#e7c98f" stroke-opacity="0.36" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"/>
@@ -1223,13 +1118,9 @@
           <path d="M132 238 Q220 180 308 238" fill="none" stroke="#f0d6a2" stroke-opacity="0.12" stroke-width="1.5"/>
           <text x="220" y="166" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="30" font-style="italic" font-weight="600" fill="#e8c98e" opacity="0.92">A ♥</text>
         </g>
-
-        <!-- основание: внутренняя часть -->
         <ellipse cx="220" cy="276" rx="136" ry="54" fill="#2c0711" stroke="url(#gold)" stroke-width="4.5"/>
         <ellipse cx="220" cy="289" rx="98" ry="33" fill="url(#cushion)"/>
         <ellipse cx="220" cy="294" rx="42" ry="8" fill="#22050c" opacity="0.55"/>
-
-        <!-- кольцо -->
         <g class="ring-float">
           <g class="the-ring">
             <ellipse cx="220" cy="248" rx="37" ry="47" fill="none" stroke="url(#gold)" stroke-width="10"/>
@@ -1246,15 +1137,11 @@
             <path class="spark spark-c" d="M292 214 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffffff"/>
           </g>
         </g>
-
-        <!-- передняя стенка основания -->
         <path d="M84 276 A136 54 0 0 0 356 276 L356 396 Q356 440 316 440 L124 440 Q84 440 84 396 Z" fill="url(#velvetFront)" stroke="url(#gold)" stroke-width="4.5" stroke-linejoin="round"/>
         <path d="M108 326 Q106 402 136 418" fill="none" stroke="#ffd9dc" stroke-opacity="0.16" stroke-width="7" stroke-linecap="round"/>
         <path d="M110 292 A128 48 0 0 0 330 292" fill="none" stroke="#ffd9dc" stroke-opacity="0.12" stroke-width="2"/>
         <rect x="164" y="382" width="112" height="30" rx="15" fill="#3a0916" stroke="url(#gold)" stroke-width="1.6"/>
         <text x="220" y="401.5" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="2.4" fill="#e9cb91">НАВСЕГДА</text>
-
-        <!-- закрытая крышка -->
         <g class="lid-closed">
           <path d="M82 282 C82 160 148 114 220 114 C292 114 358 160 358 282 C358 320 296 346 220 346 C144 346 82 320 82 282 Z" fill="url(#velvetDome)" stroke="url(#gold)" stroke-width="4.5" stroke-linejoin="round"/>
           <path d="M120 256 C128 192 176 152 232 140" fill="none" stroke="#ffe2df" stroke-opacity="0.18" stroke-width="12" stroke-linecap="round"/>
@@ -1264,16 +1151,11 @@
         </g>
       </svg>`;
     }
-
-    /* ============================================================
-       Конфетти (canvas)
-       ============================================================ */
     const confetti = (() => {
       const canvas = $('#confettiCanvas');
       const ctx = canvas.getContext('2d');
       const PALETTE = ['#6c1830', '#bf4761', '#e8a0a8', '#d9a55b', '#f2d9a7', '#fff6ee', '#8f2a45'];
       let W = 0, H = 0, parts = [], raf = null, last = 0;
-
       function resize() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         W = window.innerWidth;
@@ -1284,7 +1166,6 @@
       }
       window.addEventListener('resize', resize);
       resize();
-
       function roundRect(x, y, w, h, r) {
         ctx.beginPath();
         ctx.moveTo(x + r, y);
@@ -1301,7 +1182,6 @@
         ctx.bezierCurveTo(s * 0.55, -s * 0.95, s * 0.95, -s * 0.25, 0, s * 0.38);
         ctx.closePath();
       }
-
       function spawn(opts = {}) {
         if (reduceMotion) return;
         const {
@@ -1329,7 +1209,6 @@
         }
         if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
       }
-
       function tick(now) {
         const dt = Math.min(34, now - last) / 16.667;
         last = now;
@@ -1343,7 +1222,6 @@
           p.y += p.vy * dt;
           p.rot += p.vr * dt;
           p.life -= dt;
-
           ctx.save();
           ctx.globalAlpha = Math.min(1, p.life / 26);
           ctx.translate(p.x, p.y);
@@ -1369,10 +1247,8 @@
           ctx.clearRect(0, 0, W, H);
         }
       }
-
       return { spawn };
     })();
-
     function burstFromElement(el, count, opts = {}) {
       if (!el) return;
       const r = el.getBoundingClientRect();
@@ -1388,10 +1264,6 @@
         gravity: opts.gravity ?? 0.2
       });
     }
-
-    /* ============================================================
-       Звук: музыкальная шкатулка и эффекты на Web Audio API
-       ============================================================ */
     const Sound = (() => {
       let ctx = null, master = null, bus = null;
       let enabled = true, schedulerId = null, nextStepTime = 0, step = 0;
@@ -1407,7 +1279,6 @@
         77, 81, 84, 86, 84, 81,
         79, 83, 86, 91, 88, 86
       ];
-
       function makeImpulse() {
         const rate = ctx.sampleRate;
         const len = Math.floor(rate * 1.8);
@@ -1418,7 +1289,6 @@
         }
         return buf;
       }
-
       function init() {
         if (ctx) return;
         const AC = window.AudioContext || window.webkitAudioContext;
@@ -1427,7 +1297,6 @@
           ctx = new AC();
           master = ctx.createGain();
           master.gain.value = 0.7;
-
           const comp = ctx.createDynamicsCompressor();
           comp.threshold.value = -16;
           comp.knee.value = 22;
@@ -1436,7 +1305,6 @@
           comp.release.value = 0.22;
           master.connect(comp);
           comp.connect(ctx.destination);
-
           const filter = ctx.createBiquadFilter();
           filter.type = 'lowpass';
           filter.frequency.value = 5600;
@@ -1444,7 +1312,6 @@
           bus.gain.value = 0.9;
           bus.connect(filter);
           filter.connect(master);
-
           const conv = ctx.createConvolver();
           conv.buffer = makeImpulse();
           const wet = ctx.createGain();
@@ -1457,7 +1324,6 @@
           enabled = false;
         }
       }
-
       function tone(midi, when, dur = 1.4, vol = 0.12, type = 'triangle') {
         if (!ctx) return;
         const t = Math.max(when, ctx.currentTime + 0.004);
@@ -1483,7 +1349,6 @@
         osc.stop(t + dur + 0.05);
         shimmer.stop(t + dur + 0.05);
       }
-
       function schedule() {
         if (!ctx || !enabled) return;
         while (nextStepTime < ctx.currentTime + 0.32) {
@@ -1502,7 +1367,6 @@
           step++;
         }
       }
-
       function startMusic() {
         if (!ctx || !enabled || schedulerId) return;
         nextStepTime = ctx.currentTime + 0.1;
@@ -1510,11 +1374,9 @@
         schedule();
         schedulerId = window.setInterval(schedule, 90);
       }
-
       function stopMusic() {
         if (schedulerId) { clearInterval(schedulerId); schedulerId = null; }
       }
-
       function ensure() {
         if (!enabled) return;
         init();
@@ -1524,7 +1386,6 @@
         master.gain.setTargetAtTime(0.7, ctx.currentTime, 0.05);
         startMusic();
       }
-
       function setEnabled(on) {
         enabled = !!on;
         if (enabled) {
@@ -1542,9 +1403,7 @@
           }
         }
       }
-
       const ready = () => !!(ctx && enabled);
-
       return {
         ensure,
         setEnabled,
@@ -1585,10 +1444,6 @@
         }
       };
     })();
-
-    /* ============================================================
-       Дата
-       ============================================================ */
     const now = new Date();
     const dateFullRaw = now.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
     const dateLong = dateFullRaw.replace(/\s*г\.\s*$/, '');
@@ -1596,10 +1451,6 @@
     $$('[data-today-long]').forEach(el => { el.textContent = dateLong; });
     $$('[data-today-short]').forEach(el => { el.textContent = dateShort; });
     $$('[data-year]').forEach(el => { el.textContent = String(now.getFullYear()); });
-
-    /* ============================================================
-       Элементы и состояние
-       ============================================================ */
     const hero = $('#hero');
     const celebration = $('#celebration');
     const ringBoxBtn = $('#ringBoxBtn');
@@ -1622,10 +1473,8 @@
     const replayBtn = $('#replayBtn');
     const printBtn = $('#printBtn');
     const couponsComplete = $('#couponsComplete');
-
     ringBoxBtn.innerHTML = ringBoxSVG();
     yesRingArt.innerHTML = ringBoxSVG();
-
     let opened = false;
     let questionShown = false;
     let answered = false;
@@ -1633,7 +1482,6 @@
     let noAttempts = 0;
     let lastDodge = 0;
     let revealStarted = false;
-
     const NO_LABELS = ['Нет…', 'Точно нет?', 'А если подумать?', 'Колечко обидится…', 'Котик осуждает', 'Ну пожалуйста 🥺'];
     const CAT_LINES = {
       start: 'Мяу. Я кот-свидетель. Коробочку можно открывать, я разрешаю.',
@@ -1649,7 +1497,6 @@
       ],
       admire: 'Блестит, да? Это всё любовь. Ну и немного CSS.'
     };
-
     function setCatLine(text) {
       if (!text || catLine.textContent === text) return;
       catLine.textContent = text;
@@ -1657,15 +1504,10 @@
       void catBubble.offsetWidth;
       catBubble.classList.add('pop');
     }
-
-    /* ============================================================
-       Открытие коробочки
-       ============================================================ */
     function openBox() {
       if (opened) { admireRing(); return; }
       opened = true;
       revealStarted = false;
-
       Sound.ensure();
       ringBoxBtn.classList.add('is-open');
       ringBoxBtn.setAttribute('aria-label', 'Колечко внутри. Нажми, чтобы полюбоваться');
@@ -1674,7 +1516,6 @@
       hintText.textContent = 'Коробочка открыта ♥';
       openBtn.disabled = true;
       openBtn.classList.add('is-loading');
-
       Sound.chimeOpen();
       window.setTimeout(() => {
         burstFromElement(ringBoxBtn, 30, {
@@ -1682,13 +1523,11 @@
           shapes: ['rect', 'circle', 'heart', 'petal'], gravity: 0.2
         });
       }, reduceMotion ? 0 : 430);
-
       if (!revealStarted) {
         revealStarted = true;
         window.setTimeout(revealQuestion, reduceMotion ? 80 : 960);
       }
     }
-
     function revealQuestion() {
       if (questionShown) return;
       stateIntro.classList.add('is-leaving');
@@ -1707,7 +1546,6 @@
         window.setTimeout(() => stateQuestion.classList.remove('is-entering'), 700);
       }, swapDelay);
     }
-
     function admireRing() {
       Sound.ensure();
       Sound.sparkle();
@@ -1717,19 +1555,13 @@
       }, 0);
       if (questionShown && !answered) setCatLine(CAT_LINES.admire);
     }
-
     ringBoxBtn.addEventListener('click', openBox);
     openHint.addEventListener('click', openBox);
     openBtn.addEventListener('click', openBox);
-
-    /* ============================================================
-       Кнопка «Нет», которая очень не хочет нажиматься
-       ============================================================ */
     function setNoPos(x, y) {
       noBtn.style.left = Math.round(x) + 'px';
       noBtn.style.top = Math.round(y) + 'px';
     }
-
     function placeNoInitial() {
       if (noDead) return;
       const aw = answerArena.clientWidth;
@@ -1752,7 +1584,6 @@
       void noBtn.offsetWidth;
       window.requestAnimationFrame(() => noBtn.classList.remove('no-anim'));
     }
-
     function placeNo() {
       if (noDead) return;
       const aw = answerArena.clientWidth;
@@ -1785,7 +1616,6 @@
       }
       setNoPos(best.x, best.y);
     }
-
     function clampNoInside() {
       if (!questionShown || noDead) return;
       const aw = answerArena.clientWidth;
@@ -1797,21 +1627,17 @@
       const y = clamp(parseFloat(noBtn.style.top) || 0, 2, Math.max(2, ah - nh - 2));
       setNoPos(x, y);
     }
-
     function flyAway() {
       noBtn.classList.add('is-flying');
       window.setTimeout(() => noBtn.classList.remove('is-flying'), reduceMotion ? 20 : 360);
     }
-
     function dodgeNo() {
       if (!questionShown || noDead || answered) return;
       const t = performance.now();
       if (t - lastDodge < 140) return;
       lastDodge = t;
       noAttempts++;
-
       if (noAttempts >= 6) { poofNo(); return; }
-
       noBtn.textContent = NO_LABELS[noAttempts];
       yesBtn.style.setProperty('--yes-scale', (1 + noAttempts * 0.055).toFixed(3));
       setCatLine(CAT_LINES.no[noAttempts]);
@@ -1820,7 +1646,6 @@
       flyAway();
       placeNo();
     }
-
     function poofNo() {
       noDead = true;
       const r = noBtn.getBoundingClientRect();
@@ -1843,7 +1668,6 @@
         window.requestAnimationFrame(() => noPoof.classList.add('is-visible'));
       }, reduceMotion ? 0 : 300);
     }
-
     noBtn.addEventListener('pointerenter', (e) => {
       if (e.pointerType === 'touch') return;
       dodgeNo();
@@ -1852,7 +1676,6 @@
       e.preventDefault();
       dodgeNo();
     });
-
     window.addEventListener('resize', () => {
       clampNoInside();
     });
@@ -1863,17 +1686,12 @@
         if (noAttempts === 0) placeNoInitial();
       }).catch(() => {});
     }
-
-    /* ============================================================
-       «ДА!»
-       ============================================================ */
     function sayYes() {
       if (answered) return;
       answered = true;
       yesBtn.disabled = true;
       noBtn.disabled = true;
       noBtn.classList.remove('is-flying', 'is-poofing');
-
       Sound.ensure();
       Sound.fanfare();
       setCatLine('МЯУ! Я знал! Я всё подписал заранее!');
@@ -1881,7 +1699,6 @@
       if (navigator.vibrate && navigator.userActivation && navigator.userActivation.isActive) {
         try { navigator.vibrate([30, 40, 90]); } catch (err) {}
       }
-
       const w = window.innerWidth;
       const h = window.innerHeight;
       confetti.spawn({ x: w / 2, y: h * 0.42, count: 80, angle: -Math.PI / 2, spread: Math.PI * 2, power: 11, shapes: ['rect', 'circle', 'heart'], gravity: 0.2, sizeMin: 6, sizeMax: 13 });
@@ -1892,7 +1709,6 @@
       window.setTimeout(() => {
         confetti.spawn({ x: w / 2, y: h * 0.1, count: 55, angle: Math.PI / 2, spread: 1.5, power: 6, shapes: ['rect', 'circle', 'heart'], gravity: 0.18, sizeMin: 5, sizeMax: 11 });
       }, 640);
-
       const delay = reduceMotion ? 60 : 640;
       window.setTimeout(() => {
         hero.hidden = true;
@@ -1905,17 +1721,11 @@
     }
 
     yesBtn.addEventListener('click', sayYes);
-
-    /* ============================================================
-       Сцена празднования
-       ============================================================ */
     let revealObserver = null;
     let celebrationStarted = false;
-
     function initCelebration() {
       if (celebrationStarted) return;
       celebrationStarted = true;
-
       const items = $$('.reveal', celebration);
       if ('IntersectionObserver' in window && !reduceMotion) {
         revealObserver = new IntersectionObserver((entries, obs) => {
@@ -1930,7 +1740,6 @@
       } else {
         items.forEach(el => el.classList.add('in-view'));
       }
-
       window.setTimeout(() => {
         confetti.spawn({
           x: window.innerWidth / 2, y: window.innerHeight * 0.1, count: 50,
@@ -1939,7 +1748,6 @@
         });
       }, 420);
     }
-
     replayBtn.addEventListener('click', () => {
       try {
         window.location.assign(window.location.pathname + window.location.search);
@@ -1947,17 +1755,11 @@
         window.location.reload();
       }
     });
-
     printBtn.addEventListener('click', () => {
       try { window.print(); } catch (err) {}
     });
-
-    /* ============================================================
-       Купоны
-       ============================================================ */
     const coupons = $$('.coupon');
     let activeCoupons = 0;
-
     coupons.forEach(coupon => {
       coupon.addEventListener('click', () => {
         Sound.ensure();
@@ -1981,10 +1783,6 @@
         }
       });
     });
-
-    /* ============================================================
-       Комплимент-автомат
-       ============================================================ */
     const COMPLIMENTS = [
       'У тебя улыбка, из-за которой у меня в голове играет свадебный марш.',
       'Ты — мой любимый человек и главная причина улыбаться без повода.',
@@ -2004,7 +1802,6 @@
     const complimentBtn = $('#complimentBtn');
     let complimentIndex = -1;
     let complimentNumber = 1;
-
     complimentBtn.addEventListener('click', () => {
       let next = 0;
       let guard = 0;
@@ -2013,11 +1810,9 @@
         guard++;
       } while (next === complimentIndex && guard < 20);
       complimentIndex = next;
-
       Sound.ensure();
       Sound.blip();
       burstFromElement(complimentBtn, 10, { yFactor: 0.4, power: 7, spread: Math.PI * 1.3, shapes: ['heart', 'circle', 'rect'], gravity: 0.17 });
-
       const swapDelay = reduceMotion ? 0 : 160;
       complimentText.classList.add('is-swapping');
       window.setTimeout(() => {
@@ -2027,10 +1822,6 @@
         complimentText.classList.remove('is-swapping');
       }, swapDelay);
     });
-
-    /* ============================================================
-       Звук: переключатель
-       ============================================================ */
     function renderSound() {
       const on = Sound.isEnabled();
       soundToggle.setAttribute('aria-pressed', String(on));
@@ -2043,10 +1834,6 @@
       if (Sound.isEnabled()) Sound.blip();
     });
     renderSound();
-
-    /* ============================================================
-       Искорки за курсором
-       ============================================================ */
     if (finePointer && !reduceMotion) {
       const glyphs = ['♥', '✦', '♡', '✧'];
       const colors = ['#bf4761', '#c6964f', '#7b1e38'];
